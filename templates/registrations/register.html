@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Registration</title>
+  <link rel="stylesheet" href="{% static 'registrations/style.css' %}">
+</head>
+<body>
+<main class="container">
+  <header class="hero">
+    <p class="eyebrow">JOIN US</p>
+    <h1>Event Registration</h1>
+    <p>Reserve your place and be part of an unforgettable experience.</p>
+  </header>
+  <section class="card">
+    <h2>Register now</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if form.non_field_errors %}<p class="error">{{ form.non_field_errors }}</p>{% endif %}
+      <button type="submit">Submit registration</button>
+    </form>
+    <p class="admin-link"><a href="{% url 'registration_list' %}">View registrations</a></p>
+  </section>
+  <footer>We look forward to seeing you!</footer>
+</main>
+</body>
+</html>

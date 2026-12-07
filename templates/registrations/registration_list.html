@@ -1,0 +1,5 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registrations</title><link rel="stylesheet" href="{% static 'registrations/style.css' %}"></head>
+<body><main class="container"><section class="card"><h1>Registered attendees</h1><p><a href="/">Back to registration</a></p>
+{% if registrations %}<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Event</th><th>Date</th></tr></thead><tbody>{% for item in registrations %}<tr><td>{{ item.full_name }}</td><td>{{ item.email }}</td><td>{{ item.phone }}</td><td>{{ item.event }}</td><td>{{ item.registered_at|date:"d M Y, H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No registrations yet.</p>{% endif %}
+</section></main></body></html>
